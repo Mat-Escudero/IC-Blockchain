@@ -1,0 +1,46 @@
+services:
+  node1:
+    build: .
+    container_name: lightweight-node1
+    environment:
+      NODE_ID: "1"
+      IS_LEADER: "true"
+      LEDGER_DB_PATH: "/data/ledger.db"
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./data/node1:/data
+    networks:
+      - lightweight-net
+
+  node2:
+    build: .
+    container_name: lightweight-node2
+    environment:
+      NODE_ID: "2"
+      IS_LEADER: "false"
+      LEDGER_DB_PATH: "/data/ledger.db"
+    ports:
+      - "8002:8000"
+    volumes:
+      - ./data/node2:/data
+    networks:
+      - lightweight-net
+
+  node3:
+    build: .
+    container_name: lightweight-node3
+    environment:
+      NODE_ID: "3"
+      IS_LEADER: "false"
+      LEDGER_DB_PATH: "/data/ledger.db"
+    ports:
+      - "8003:8000"
+    volumes:
+      - ./data/node3:/data
+    networks:
+      - lightweight-net
+
+networks:
+  lightweight-net:
+    driver: bridge

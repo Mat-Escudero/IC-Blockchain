@@ -1,158 +1,211 @@
-# Análise de Soluções de Escalabilidade da Blockchain para Fazendas Inteligentes baseadas em IoT
+# Avaliação Experimental de Estratégias de Escalabilidade para Blockchain e IoT em Fazendas Inteligentes
 
-Este repositório contém os códigos e instruções utilizados no trabalho **"Análise de Soluções de Escalabilidade da Blockchain para Fazendas Inteligentes baseadas em IoT"**, desenvolvido no contexto de uma Iniciação Científica na Universidade Federal do ABC (UFABC).
+Este repositório contém os códigos, configurações, benchmarks e dados experimentais desenvolvidos para a avaliação de diferentes estratégias de integração entre **Blockchain e dispositivos IoT em cenários de agricultura inteligente**.
 
-O projeto investiga diferentes estratégias para melhorar a escalabilidade da integração entre **Blockchain e Internet das Coisas (IoT)** em aplicações de Fazendas Inteligentes.
+O objetivo principal é permitir a reprodução dos experimentos utilizados no trabalho, preservando tanto as implementações utilizadas originalmente quanto versões posteriores desenvolvidas durante a revisão e evolução do projeto.
 
-São avaliadas três arquiteturas:
+---
 
-1. **Blockchain Permissionada** utilizando Hyperledger Fabric;
-2. **Blockchain Permissionada com agregação de dados**, utilizando um gateway para consolidar múltiplas leituras IoT antes do registro na blockchain;
-3. **Blockchain Leve (Lightweight Blockchain)**, desenvolvida especificamente para este trabalho em Go.
+## Implementações avaliadas
 
-As arquiteturas são avaliadas em dois cenários de geração de dados:
+Foram estudadas três estratégias principais:
 
-- **Cultivo extensivo inteligente**;
-- **Pecuária inteligente**.
+1. **Blockchain Permissionada com Hyperledger Fabric**
+2. **Blockchain Permissionada com agregação de dados no gateway**
+3. **Blockchain Leve desenvolvida em Go**
 
-As principais métricas analisadas são:
+A implementação baseada em Hyperledger Fabric utiliza o `fabric-samples` como infraestrutura de execução.
 
-- **Taxa de Transações por Segundo (TPS)**;
-- **Tempo médio de autenticação por transação**.
+A blockchain leve foi desenvolvida especificamente para este projeto e possui diferentes versões preservadas no repositório para documentar sua evolução.
 
 ---
 
 ## Estrutura do repositório
 
 ```text
+.
+├── Implementacoes/
+│   ├── Fabric/
+│   └── Lightweight/
 │
-├── README.md
+├── Data/
 │
-├── fabric-samples/
-│   └── README.md
+├── Scripts/
 │
-└── lightweight/
-    └── README.md
+└── README.md
 ```
 
-### `fabric-samples/`
+### `Implementacoes/`
 
-Contém os arquivos desenvolvidos para os experimentos utilizando **Hyperledger Fabric**, incluindo os chaincodes e programas de benchmark.
-
-Essa pasta depende da instalação do repositório oficial `fabric-samples` do Hyperledger Fabric. Os arquivos e scripts pertencentes originalmente ao projeto Hyperledger não são reproduzidos neste repositório.
-
-Consulte [`fabric-samples/README.md`](./fabric-samples/README.md) para as instruções específicas.
-
-### `lightweight/`
-
-Contém a implementação da **Blockchain Leve** e o programa utilizado para executar os benchmarks.
-
-Consulte [`lightweight/README.md`](./lightweight/README.md) para as instruções específicas.
-
----
-
-# 1. Arquiteturas avaliadas
-
-## 1.1 Blockchain Permissionada
-
-A primeira arquitetura utiliza o **Hyperledger Fabric** como plataforma de blockchain permissionada.
-
-A rede é composta por organizações e peers responsáveis pelo processamento e validação das transações. Os sensores IoT são representados pelos programas de benchmark, que enviam os dados para a infraestrutura blockchain.
-
-O fluxo geral é:
+Contém o código das arquiteturas avaliadas.
 
 ```text
-Sensores IoT
-     │
-     ▼
-Programa de benchmark
-     │
-     ▼
-Hyperledger Fabric
-     │
-     ├── Endosso
-     ├── Ordenação
-     ├── Validação
-     └── Registro no ledger
+Implementacoes/
+├── Fabric/
+└── Lightweight/
 ```
 
-Essa arquitetura representa o cenário no qual cada leitura dos sensores é enviada individualmente para a blockchain.
+A pasta `Fabric/` contém os arquivos desenvolvidos especificamente para:
 
----
+- blockchain permissionada;
+- blockchain permissionada com agregação no gateway.
 
-## 1.2 Blockchain Permissionada com agregação
-
-A segunda arquitetura utiliza a mesma infraestrutura Hyperledger Fabric, mas adiciona uma etapa de processamento no gateway.
-
-Em vez de registrar cada leitura individualmente, o gateway reúne um conjunto de leituras e envia uma única transação contendo informações agregadas.
-
-Neste trabalho, cada transação agregada representa **10 leituras IoT**.
-
-O fluxo é:
+A pasta `Lightweight/` contém as diferentes versões da blockchain leve:
 
 ```text
-Sensores IoT
-     │
-     ▼
-Gateway
-     │
-     ├── Agregação
-     ├── Média
-     ├── Mínimo
-     ├── Máximo
-     └── Quantidade de amostras
-     │
-     ▼
-Hyperledger Fabric
-     │
-     ▼
-Ledger
+Lightweight/
+├── V0/
+├── V1/
+└── V2/
 ```
 
-Essa abordagem reduz a quantidade de transações blockchain necessárias para representar um determinado conjunto de leituras.
-
-**Importante:** a agregação não aumenta o TPS da blockchain em si. Ela aumenta a quantidade de leituras IoT representadas por cada transação blockchain.
+Cada versão possui seu próprio README descrevendo arquitetura, armazenamento, confirmação, limitações e benchmark correspondente.
 
 ---
 
-## 1.3 Blockchain Leve
+### `Data/`
 
-A terceira arquitetura consiste em uma implementação simplificada de blockchain desenvolvida em **Go** especificamente para este trabalho.
+Contém os resultados obtidos durante os experimentos.
 
-A implementação é executada em nós simulados por contêineres Docker e utiliza mecanismos simplificados de validação e propagação dos registros.
+Os dados são organizados por implementação e configuração experimental.
 
-O objetivo é avaliar o desempenho que pode ser obtido por uma arquitetura com menor complexidade computacional do que uma plataforma permissionada completa.
+Quando disponíveis, são preservados:
+
+- resultados individuais das repetições;
+- TPS;
+- latência de confirmação;
+- tempos de execução;
+- número de transações confirmadas;
+- intervalos de confiança;
+- registros de falhas experimentais;
+- arquivos CSV gerados pelos benchmarks.
+
+Os dados originais devem ser preservados sem alterações.
+
+---
+
+### `Scripts/`
+
+Contém scripts auxiliares utilizados para:
+
+- processamento dos resultados;
+- cálculo de estatísticas;
+- cálculo de intervalos de confiança de 95%;
+- geração de tabelas;
+- geração de gráficos utilizados na análise experimental.
+
+---
+
+# Blockchain Permissionada
+
+A implementação permissionada utiliza **Hyperledger Fabric**.
+
+São avaliadas duas formas de utilização da mesma infraestrutura.
+
+## Permissionada sem agregação
+
+Cada leitura IoT corresponde a uma transação blockchain:
 
 ```text
-Sensores IoT
-     │
-     ▼
-Benchmark
-     │
-     ▼
-Nó Blockchain
-     │
-     ├── Validação
-     ├── Registro
-     └── Propagação
-     │
-     ▼
-Outros nós
+1 transação = 1 leitura IoT
 ```
 
-A implementação leve possui características diferentes da infraestrutura do Hyperledger Fabric. Portanto, os resultados de desempenho devem ser interpretados considerando também as diferenças de mecanismos de segurança, autenticação, consenso e validação entre as arquiteturas.
+## Permissionada com agregação
+
+Um gateway agrega múltiplas leituras antes do envio para a blockchain.
+
+Nos experimentos:
+
+```text
+1 transação = 10 leituras IoT
+```
+
+O gateway calcula informações agregadas como:
+
+- média;
+- valor mínimo;
+- valor máximo;
+- número de amostras.
+
+A documentação completa de instalação, configuração e execução está disponível em:
+
+```text
+Implementacoes/Fabric/README.md
+```
 
 ---
 
-# 2. Cenários experimentais
+# Blockchain Leve
 
-## Cultivo extensivo inteligente
+A blockchain leve foi implementada em Go e utiliza uma rede composta por:
 
-Representa uma fazenda com grande quantidade de sensores distribuídos espacialmente.
+```text
+1 líder
+2 validadores
+```
 
-Os dispositivos realizam leituras periódicas de variáveis ambientais e agrícolas, resultando em grande quantidade de dispositivos, porém com menor frequência individual de transmissão.
+O código foi desenvolvido progressivamente e três versões principais são preservadas.
 
-Para esse cenário foram avaliadas:
+## V0
+
+Primeiro protótipo da solução.
+
+Principais características:
+
+- armazenamento simples em memória;
+- votação 2 de 3;
+- ausência de blocos encadeados;
+- ausência de SHA-256;
+- validadores sem cópia do ledger;
+- espera artificial de validação.
+
+Esta versão é mantida exclusivamente para rastreabilidade histórica.
+
+## V1
+
+Primeira versão que implementa efetivamente uma blockchain.
+
+Principais características:
+
+- blocos encadeados;
+- SHA-256;
+- bloco gênese;
+- quórum 2 de 3;
+- replicação para os validadores;
+- validação real;
+- ledger mantido em RAM;
+- uma transação por bloco.
+
+## V2
+
+Versão mais recente.
+
+Principais características:
+
+- armazenamento persistente com bbolt;
+- uma cópia persistente do ledger em cada nó;
+- SHA-256;
+- quórum 2 de 3;
+- batching de transações;
+- até 10 transações por bloco;
+- `BatchTimeout = 2 s`;
+- reset manual;
+- persistência após reinicialização;
+- geração de arquivos CSV pelos benchmarks.
+
+A documentação detalhada de cada versão está disponível dentro de sua respectiva pasta.
+
+---
+
+# Cenários experimentais
+
+Foram definidos dois cenários representativos de aplicações IoT em fazendas inteligentes.
+
+## Cenário 1 — Cultivo extensivo
+
+Representa aplicações com grande número de sensores e frequência de geração de dados baixa ou moderada.
+
+Entre as configurações avaliadas estão:
 
 ```text
 1 goroutine
@@ -162,11 +215,11 @@ Para esse cenário foram avaliadas:
 
 ---
 
-## Pecuária inteligente
+## Cenário 2 — Pecuária inteligente
 
-Representa um ambiente com menor quantidade de dispositivos, porém com maior frequência de geração de dados.
+Representa aplicações com maior frequência de geração de dados e maior concorrência.
 
-Foram avaliadas:
+Foram utilizadas configurações progressivamente maiores, incluindo:
 
 ```text
 1 goroutine
@@ -177,158 +230,217 @@ Foram avaliadas:
 50 goroutines
 ```
 
-As `goroutines` são utilizadas para representar diferentes níveis de concorrência na geração e envio das transações.
+As configurações exatas utilizadas em cada implementação devem ser consultadas nos dados experimentais e nos READMEs correspondentes.
 
 ---
 
-# 3. Requisitos gerais
+# Repetições experimentais
 
-Para reproduzir os experimentos são necessários:
-
-- Ubuntu/WSL;
-- Docker;
-- Docker Compose;
-- Go;
-- Git;
-- Hyperledger Fabric e `fabric-samples` para as duas arquiteturas permissionadas.
-
-A implementação da Blockchain Leve possui requisitos próprios descritos em [`lightweight/README.md`](./lightweight/README.md).
-
----
-
-# 4. Reprodução dos experimentos
-
-A reprodução deve ser realizada separadamente para cada arquitetura.
-
-## Hyperledger Fabric
-
-Entre na pasta:
-
-```bash
-cd fabric-samples
-```
-
-A configuração detalhada da rede, instalação do chaincode e execução dos benchmarks está disponível em:
-
-[`fabric-samples/README.md`](./fabric-samples/README.md)
-
-Os dois experimentos realizados sobre o Fabric são:
+Cada configuração utilizada na avaliação final é executada:
 
 ```text
-Blockchain Permissionada
-Blockchain Permissionada + Gateway de Agregação
+50 vezes
 ```
+
+Os resultados individuais são preservados para permitir o recálculo independente das métricas estatísticas.
 
 ---
 
-## Blockchain Leve
+# Métricas
 
-Entre na pasta:
-
-```bash
-cd lightweight
-```
-
-As instruções para iniciar os nós, executar os benchmarks e consultar os dados estão disponíveis em:
-
-[`lightweight/README.md`](./lightweight/README.md)
-
----
-
-# 5. Execução dos benchmarks
-
-Os programas de benchmark recebem parâmetros para controlar a quantidade de transações, o nível de concorrência e o número de repetições.
-
-De forma geral:
-
-```text
-[transações] [goroutines] [últimoID] [quantidade de testes]
-```
-
-Na implementação com agregação existe ainda um parâmetro adicional:
-
-```text
-[leituras por agregação]
-```
-
-Exemplo:
-
-```bash
-go run codigo_IoT_permissionada.go 1000 10 0 50
-```
-
-Os valores específicos utilizados nos experimentos estão descritos nos respectivos READMEs.
-
----
-
-# 6. Repetições e tratamento estatístico
-
-Cada configuração experimental é executada **50 vezes**.
-
-Os resultados são posteriormente utilizados para calcular:
-
-- média;
-- desvio padrão;
-
-Essa repetição busca reduzir a influência de variações ocasionais do ambiente computacional e permitir uma avaliação estatística do desempenho das arquiteturas.
-
----
-
-# 7. Métricas
+As principais métricas analisadas são:
 
 ## TPS
 
-A Taxa de Transações por Segundo representa a quantidade média de transações processadas por segundo durante a execução do experimento.
+Número de transações blockchain confirmadas por segundo:
 
 ```text
-TPS = número de transações / tempo total de execução
+TPS =
+transações confirmadas
+----------------------
+tempo de execução
 ```
-
-Quanto maior o TPS, maior a capacidade de processamento transacional observada no experimento.
-
-## Tempo médio de autenticação
-
-Representa o tempo médio associado ao processamento de autenticação de uma transação, expresso em milissegundos.
-
-Quanto menor o valor, menor é a latência observada para essa etapa.
 
 ---
 
-# 8. Observação sobre os resultados
+## Latência de confirmação
 
-Os resultados das arquiteturas não devem ser interpretados apenas pela comparação direta de TPS.
+Tempo decorrido entre o envio de uma transação e a confirmação utilizada pela respectiva implementação.
 
-No caso da solução com agregação, uma única transação blockchain representa múltiplas leituras IoT. Assim, além do TPS blockchain, deve-se considerar a quantidade de dados IoT representada por cada transação.
-
-Na configuração utilizada neste trabalho:
+Sempre que aplicável, a métrica deve ser denominada:
 
 ```text
-1 transação blockchain = 10 leituras IoT
+latência de confirmação
 ```
 
-Portanto, caso uma arquitetura processe uma quantidade semelhante de transações por segundo, a solução com agregação pode representar uma quantidade significativamente maior de leituras IoT por segundo.
+e não "tempo de autenticação".
 
 ---
 
-# 9. Reprodutibilidade
+## Throughput IoT
 
-Os experimentos foram desenvolvidos para serem executados em ambiente local utilizando Docker, permitindo reproduzir as diferentes arquiteturas em um ambiente controlado.
+Representa a quantidade efetiva de leituras IoT processadas por segundo.
 
-Para obter resultados comparáveis, recomenda-se:
+Para as implementações sem agregação:
 
-1. utilizar as versões das ferramentas especificadas nos READMEs;
-2. executar as arquiteturas em condições computacionais semelhantes;
-3. realizar todas as repetições previstas;
-4. evitar outros processos computacionalmente intensivos durante os testes;
-5. utilizar os mesmos parâmetros de carga utilizados no experimento original.
+```text
+T_IoT = TPS
+```
+
+Na solução agregada:
+
+```text
+T_IoT = TPS × fator de agregação
+```
+
+Nos experimentos:
+
+```text
+fator de agregação = 10
+```
 
 ---
 
-# 10. Organização dos códigos
+# Estatísticas
 
-Os códigos específicos de cada arquitetura possuem documentação própria.
+Para as configurações finais com 50 repetições são calculados:
 
-- [Experimentos com Hyperledger Fabric](./fabric-samples/README.md)
-- [Experimentos com Blockchain Leve](./lightweight/README.md)
+- média;
+- desvio-padrão amostral;
+- intervalo de confiança de 95%.
 
-Este README fornece apenas a visão geral do projeto e o relacionamento entre as três arquiteturas.
+Para:
+
+```text
+n = 50
+graus de liberdade = 49
+```
+
+é utilizado o valor crítico da distribuição t de Student correspondente ao intervalo bilateral de 95%.
+
+---
+
+# Preservação das versões
+
+Uma preocupação importante deste repositório é preservar a correspondência entre:
+
+```text
+código
+↓
+configuração
+↓
+execução
+↓
+resultado experimental
+```
+
+Por esse motivo, versões antigas não devem ser sobrescritas por versões corrigidas.
+
+A blockchain leve possui diretórios separados para V0, V1 e V2.
+
+Resultados produzidos por uma versão devem ser identificados como pertencentes àquela versão específica.
+
+---
+
+# Dados experimentais
+
+Os dados utilizados nas análises encontram-se em:
+
+```text
+Data/
+```
+
+Cada conjunto deve conter, quando disponível:
+
+- identificação do cenário;
+- número de transações;
+- número de goroutines;
+- número da repetição;
+- TPS;
+- latência média de confirmação;
+- tempo total;
+- número de transações confirmadas;
+- número de falhas;
+- estatísticas finais.
+
+Consulte:
+
+```text
+Data/README.md
+```
+
+para detalhes.
+
+---
+
+# Falhas experimentais
+
+Quando uma execução apresentou falha relevante, o registro correspondente deve ser preservado sempre que disponível.
+
+Exemplos incluem:
+
+- indisponibilidade de nós;
+- timeout;
+- falha de comunicação;
+- falha de container;
+- interrupção do orderer;
+- execução invalidada pelo benchmark.
+
+Resultados provenientes de execuções incompletas ou inválidas não devem ser misturados às repetições consideradas válidas.
+
+---
+
+# Reprodutibilidade
+
+Os resultados dependem do ambiente de execução, incluindo:
+
+- CPU;
+- memória RAM;
+- armazenamento;
+- sistema operacional;
+- WSL2;
+- Docker;
+- versões do Go;
+- versões do Hyperledger Fabric;
+- carga concorrente no sistema.
+
+Diferenças nos valores absolutos de TPS e latência podem ocorrer em outro hardware.
+
+Para reproduzir os resultados com maior fidelidade, recomenda-se utilizar:
+
+1. a mesma versão do código;
+2. os mesmos parâmetros;
+3. as mesmas versões das dependências;
+4. a mesma quantidade de repetições;
+5. configuração de hardware e software tão próxima quanto possível da utilizada nos experimentos.
+
+---
+
+# Organização da documentação
+
+A documentação está dividida entre os diferentes níveis do projeto:
+
+```text
+README.md
+    → visão geral do projeto
+
+Implementacoes/README.md
+    → visão geral das implementações
+
+Implementacoes/Fabric/README.md
+    → Hyperledger Fabric
+
+Implementacoes/Lightweight/V0/README.md
+    → blockchain leve V0
+
+Implementacoes/Lightweight/V1/README.md
+    → blockchain leve V1
+
+Implementacoes/Lightweight/V2/README.md
+    → blockchain leve V2
+
+Data/README.md
+    → dados experimentais
+```
+
+Essa separação permite preservar o histórico do projeto sem misturar versões ou resultados produzidos por implementações diferentes.

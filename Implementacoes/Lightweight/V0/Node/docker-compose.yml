@@ -1,0 +1,25 @@
+version: "3"
+
+services:
+    node1:
+        build: .
+        container_name: node1
+        environment:
+            - NODE_ID=1
+            - IS_LEADER=true
+        ports:
+            - "8001:8000"
+
+    node2:
+        build: .
+        container_name: node2
+        environment:
+            - NODE_ID=2
+            - IS_LEADER=false
+
+    node3:
+        build: .
+        container_name: node3
+        environment:
+            - NODE_ID=3
+            - IS_LEADER=false
