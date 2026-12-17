@@ -1,7 +1,5 @@
 # Cenário 1:
 
-
-
 #### Goroutines : 1 / Transações : 1000:
 
 Teste 1/50 | TPS: 0.495 | Latência média de confirmação: 2018.272 ms
@@ -104,8 +102,6 @@ Teste 49/50 | TPS: 0.496 | Latência média de confirmação: 2017.883 ms
 
 Teste 50/50 | TPS: 0.496 | Latência média de confirmação: 2017.610 ms
 
-
-
 ======================================
 
 RESULTADOS FINAIS
@@ -114,15 +110,11 @@ RESULTADOS FINAIS
 
 Número de repetições válidas: 50
 
-
-
 TPS médio: 0.495 transações/s
 
 Desvio padrão amostral do TPS: 0.001 transações/s
 
 IC 95% do TPS: \[0.495, 0.495] transações/s
-
-
 
 Latência média de confirmação: 2019.972 ms
 
@@ -232,8 +224,6 @@ Teste 49/50 | TPS: 2.468 | Latência média de confirmação: 2025.973 ms
 
 Teste 50/50 | TPS: 2.455 | Latência média de confirmação: 2036.771 ms
 
-
-
 ======================================
 
 RESULTADOS FINAIS
@@ -242,15 +232,11 @@ RESULTADOS FINAIS
 
 Número de repetições válidas: 50
 
-
-
 TPS médio: 2.473 transações/s
 
 Desvio padrão amostral do TPS: 0.007 transações/s
 
 IC 95% do TPS: \[2.471, 2.475] transações/s
-
-
 
 Latência média de confirmação: 2021.890 ms
 
@@ -360,8 +346,6 @@ Teste 49/50 | TPS: 322.434 | Latência média de confirmação: 30.827 ms
 
 Teste 50/50 | TPS: 343.782 | Latência média de confirmação: 28.920 ms
 
-
-
 ======================================
 
 RESULTADOS FINAIS
@@ -370,15 +354,11 @@ RESULTADOS FINAIS
 
 Número de repetições válidas: 50
 
-
-
 TPS médio: 313.578 transações/s
 
 Desvio padrão amostral do TPS: 25.843 transações/s
 
 IC 95% do TPS: \[306.233, 320.922] transações/s
-
-
 
 Latência média de confirmação: 31.904 ms
 
@@ -386,11 +366,7 @@ Desvio padrão amostral da latência média: 2.358 ms
 
 IC 95% da latência: \[31.234, 32.574] ms
 
-
-
 # Cenário 2:
-
-
 
 #### Goroutines : 1 / Transações : 100:
 
@@ -494,8 +470,6 @@ Teste 49/50 | TPS: 0.496 | Latência média de confirmação: 2016.610 ms
 
 Teste 50/50 | TPS: 0.495 | Latência média de confirmação: 2018.869 ms
 
-
-
 ======================================
 
 RESULTADOS FINAIS
@@ -504,15 +478,11 @@ RESULTADOS FINAIS
 
 Número de repetições válidas: 50
 
-
-
 TPS médio: 0.496 transações/s
 
 Desvio padrão amostral do TPS: 0.001 transações/s
 
 IC 95% do TPS: \[0.495, 0.496] transações/s
-
-
 
 Latência média de confirmação: 2017.272 ms
 
@@ -622,8 +592,6 @@ Teste 49/50 | TPS: 2.478 | Latência média de confirmação: 2017.585 ms
 
 Teste 50/50 | TPS: 2.478 | Latência média de confirmação: 2017.616 ms
 
-
-
 ======================================
 
 RESULTADOS FINAIS
@@ -632,15 +600,11 @@ RESULTADOS FINAIS
 
 Número de repetições válidas: 50
 
-
-
 TPS médio: 2.478 transações/s
 
 Desvio padrão amostral do TPS: 0.002 transações/s
 
 IC 95% do TPS: \[2.478, 2.479] transações/s
-
-
 
 Latência média de confirmação: 2017.430 ms
 
@@ -750,8 +714,6 @@ Teste 49/50 | TPS: 198.023 | Latência média de confirmação: 50.334 ms
 
 Teste 50/50 | TPS: 334.077 | Latência média de confirmação: 29.775 ms
 
-
-
 ======================================
 
 RESULTADOS FINAIS
@@ -760,15 +722,11 @@ RESULTADOS FINAIS
 
 Número de repetições válidas: 50
 
-
-
 TPS médio: 345.941 transações/s
 
 Desvio padrão amostral do TPS: 108.239 transações/s
 
 IC 95% do TPS: \[315.179, 376.703] transações/s
-
-
 
 Latência média de confirmação: 30.752 ms
 
@@ -878,8 +836,6 @@ Teste 49/50 | TPS: 248.274 | Latência média de confirmação: 59.742 ms
 
 Teste 50/50 | TPS: 314.387 | Latência média de confirmação: 48.729 ms
 
-
-
 ======================================
 
 RESULTADOS FINAIS
@@ -888,15 +844,11 @@ RESULTADOS FINAIS
 
 Número de repetições válidas: 50
 
-
-
 TPS médio: 324.809 transações/s
 
 Desvio padrão amostral do TPS: 83.285 transações/s
 
 IC 95% do TPS: \[301.140, 348.479] transações/s
-
-
 
 Latência média de confirmação: 48.852 ms
 
@@ -906,131 +858,124 @@ IC 95% da latência: \[46.393, 51.310] ms
 
 #### Goroutines : 30 / Transações : 3000:
 
-Teste 1/50 | TPS: 731.961 | Latência média de confirmação: 41.525 ms
+Teste 1/50 | TPS: 327.933 | T_IoT: 327.933 leituras/s | Latência média de confirmação: 61.493 ms
 
-Teste 2/50 | TPS: 624.047 | Latência média de confirmação: 48.606 ms
+Teste 2/50 | TPS: 267.526 | T_IoT: 267.526 leituras/s | Latência média de confirmação: 76.596 ms
 
-Teste 3/50 | TPS: 325.052 | Latência média de confirmação: 92.838 ms
+Teste 3/50 | TPS: 288.333 | T_IoT: 288.333 leituras/s | Latência média de confirmação: 68.631 ms
 
-Teste 4/50 | TPS: 328.952 | Latência média de confirmação: 91.670 ms
+Teste 4/50 | TPS: 283.266 | T_IoT: 283.266 leituras/s | Latência média de confirmação: 70.204 ms
 
-Teste 5/50 | TPS: 343.051 | Latência média de confirmação: 88.777 ms
+Teste 5/50 | TPS: 287.470 | T_IoT: 287.470 leituras/s | Latência média de confirmação: 66.233 ms
 
-Teste 6/50 | TPS: 299.334 | Latência média de confirmação: 105.840 ms
+Teste 6/50 | TPS: 320.971 | T_IoT: 320.971 leituras/s | Latência média de confirmação: 65.390 ms
 
-Teste 7/50 | TPS: 294.398 | Latência média de confirmação: 107.954 ms
+Teste 7/50 | TPS: 270.226 | T_IoT: 270.226 leituras/s | Latência média de confirmação: 73.217 ms
 
-Teste 8/50 | TPS: 335.262 | Latência média de confirmação: 93.044 ms
+Teste 8/50 | TPS: 278.934 | T_IoT: 278.934 leituras/s | Latência média de confirmação: 70.409 ms
 
-Teste 9/50 | TPS: 329.363 | Latência média de confirmação: 91.502 ms
+Teste 9/50 | TPS: 322.731 | T_IoT: 322.731 leituras/s | Latência média de confirmação: 64.420 ms
 
-Teste 10/50 | TPS: 327.566 | Latência média de confirmação: 92.333 ms
+Teste 10/50 | TPS: 283.746 | T_IoT: 283.746 leituras/s | Latência média de confirmação: 74.297 ms
 
-Teste 11/50 | TPS: 336.295 | Latência média de confirmação: 90.197 ms
+Teste 11/50 | TPS: 335.440 | T_IoT: 335.440 leituras/s | Latência média de confirmação: 60.650 ms
 
-Teste 12/50 | TPS: 356.808 | Latência média de confirmação: 84.569 ms
+Teste 12/50 | TPS: 334.594 | T_IoT: 334.594 leituras/s | Latência média de confirmação: 62.026 ms
 
-Teste 13/50 | TPS: 339.924 | Latência média de confirmação: 91.497 ms
+Teste 13/50 | TPS: 265.505 | T_IoT: 265.505 leituras/s | Latência média de confirmação: 73.276 ms
 
-Teste 14/50 | TPS: 321.425 | Latência média de confirmação: 99.030 ms
+Teste 14/50 | TPS: 348.039 | T_IoT: 348.039 leituras/s | Latência média de confirmação: 58.309 ms
 
-Teste 15/50 | TPS: 300.903 | Latência média de confirmação: 102.022 ms
+Teste 15/50 | TPS: 295.335 | T_IoT: 295.335 leituras/s | Latência média de confirmação: 73.164 ms
 
-Teste 16/50 | TPS: 286.779 | Latência média de confirmação: 110.090 ms
+Teste 16/50 | TPS: 308.346 | T_IoT: 308.346 leituras/s | Latência média de confirmação: 65.796 ms
 
-Teste 17/50 | TPS: 360.066 | Latência média de confirmação: 84.065 ms
+Teste 17/50 | TPS: 345.074 | T_IoT: 345.074 leituras/s | Latência média de confirmação: 59.702 ms
 
-Teste 18/50 | TPS: 359.150 | Latência média de confirmação: 84.011 ms
+Teste 18/50 | TPS: 316.307 | T_IoT: 316.307 leituras/s | Latência média de confirmação: 67.647 ms
 
-Teste 19/50 | TPS: 293.011 | Latência média de confirmação: 98.497 ms
+Teste 19/50 | TPS: 290.871 | T_IoT: 290.871 leituras/s | Latência média de confirmação: 70.594 ms
 
-Teste 20/50 | TPS: 303.017 | Latência média de confirmação: 104.459 ms
+Teste 20/50 | TPS: 321.384 | T_IoT: 321.384 leituras/s | Latência média de confirmação: 65.153 ms
 
-Teste 21/50 | TPS: 297.285 | Latência média de confirmação: 98.458 ms
+Teste 21/50 | TPS: 324.500 | T_IoT: 324.500 leituras/s | Latência média de confirmação: 63.579 ms
 
-Teste 22/50 | TPS: 331.080 | Latência média de confirmação: 91.746 ms
+Teste 22/50 | TPS: 302.453 | T_IoT: 302.453 leituras/s | Latência média de confirmação: 70.452 ms
 
-Teste 23/50 | TPS: 291.110 | Latência média de confirmação: 108.290 ms
+Teste 23/50 | TPS: 349.731 | T_IoT: 349.731 leituras/s | Latência média de confirmação: 58.588 ms
 
-Teste 24/50 | TPS: 352.228 | Latência média de confirmação: 85.707 ms
+Teste 24/50 | TPS: 321.273 | T_IoT: 321.273 leituras/s | Latência média de confirmação: 65.459 ms
 
-Teste 25/50 | TPS: 296.094 | Latência média de confirmação: 100.929 ms
+Teste 25/50 | TPS: 280.373 | T_IoT: 280.373 leituras/s | Latência média de confirmação: 74.032 ms
 
-Teste 26/50 | TPS: 289.918 | Latência média de confirmação: 109.837 ms
+Teste 26/50 | TPS: 299.762 | T_IoT: 299.762 leituras/s | Latência média de confirmação: 71.643 ms
 
-Teste 27/50 | TPS: 293.564 | Latência média de confirmação: 101.560 ms
+Teste 27/50 | TPS: 318.025 | T_IoT: 318.025 leituras/s | Latência média de confirmação: 67.557 ms
 
-Teste 28/50 | TPS: 291.982 | Latência média de confirmação: 111.527 ms
+Teste 28/50 | TPS: 282.871 | T_IoT: 282.871 leituras/s | Latência média de confirmação: 73.703 ms
 
-Teste 29/50 | TPS: 332.290 | Latência média de confirmação: 91.680 ms
+Teste 29/50 | TPS: 290.620 | T_IoT: 290.620 leituras/s | Latência média de confirmação: 70.056 ms
 
-Teste 30/50 | TPS: 362.196 | Latência média de confirmação: 83.792 ms
+Teste 30/50 | TPS: 310.318 | T_IoT: 310.318 leituras/s | Latência média de confirmação: 67.205 ms
 
-Teste 31/50 | TPS: 302.690 | Latência média de confirmação: 96.406 ms
+Teste 31/50 | TPS: 324.211 | T_IoT: 324.211 leituras/s | Latência média de confirmação: 63.341 ms
 
-Teste 32/50 | TPS: 287.614 | Latência média de confirmação: 99.992 ms
+Teste 32/50 | TPS: 280.368 | T_IoT: 280.368 leituras/s | Latência média de confirmação: 75.884 ms
 
-Teste 33/50 | TPS: 330.543 | Latência média de confirmação: 94.826 ms
+Teste 33/50 | TPS: 305.294 | T_IoT: 305.294 leituras/s | Latência média de confirmação: 67.160 ms
 
-Teste 34/50 | TPS: 325.505 | Latência média de confirmação: 96.290 ms
+Teste 34/50 | TPS: 302.885 | T_IoT: 302.885 leituras/s | Latência média de confirmação: 66.068 ms
 
-Teste 35/50 | TPS: 290.741 | Latência média de confirmação: 96.146 ms
+Teste 35/50 | TPS: 297.375 | T_IoT: 297.375 leituras/s | Latência média de confirmação: 69.550 ms
 
-Teste 36/50 | TPS: 298.453 | Latência média de confirmação: 94.763 ms
+Teste 36/50 | TPS: 320.273 | T_IoT: 320.273 leituras/s | Latência média de confirmação: 62.317 ms
 
-Teste 37/50 | TPS: 361.356 | Latência média de confirmação: 83.889 ms
+Teste 37/50 | TPS: 297.608 | T_IoT: 297.608 leituras/s | Latência média de confirmação: 66.251 ms
 
-Teste 38/50 | TPS: 319.724 | Latência média de confirmação: 96.555 ms
+Teste 38/50 | TPS: 274.718 | T_IoT: 274.718 leituras/s | Latência média de confirmação: 71.055 ms
 
-Teste 39/50 | TPS: 319.029 | Latência média de confirmação: 96.462 ms
+Teste 39/50 | TPS: 322.899 | T_IoT: 322.899 leituras/s | Latência média de confirmação: 63.498 ms
 
-Teste 40/50 | TPS: 331.992 | Latência média de confirmação: 96.266 ms
+Teste 40/50 | TPS: 268.877 | T_IoT: 268.877 leituras/s | Latência média de confirmação: 76.369 ms
 
-Teste 41/50 | TPS: 324.002 | Latência média de confirmação: 96.043 ms
+Teste 41/50 | TPS: 318.261 | T_IoT: 318.261 leituras/s | Latência média de confirmação: 64.266 ms
 
-Teste 42/50 | TPS: 357.788 | Latência média de confirmação: 85.269 ms
+Teste 42/50 | TPS: 328.141 | T_IoT: 328.141 leituras/s | Latência média de confirmação: 63.724 ms
 
-Teste 43/50 | TPS: 358.331 | Latência média de confirmação: 86.309 ms
+Teste 43/50 | TPS: 337.527 | T_IoT: 337.527 leituras/s | Latência média de confirmação: 61.381 ms
 
-Teste 44/50 | TPS: 342.345 | Latência média de confirmação: 88.209 ms
+Teste 44/50 | TPS: 279.576 | T_IoT: 279.576 leituras/s | Latência média de confirmação: 76.408 ms
 
-Teste 45/50 | TPS: 299.197 | Latência média de confirmação: 99.802 ms
+Teste 45/50 | TPS: 296.103 | T_IoT: 296.103 leituras/s | Latência média de confirmação: 67.763 ms
 
-Teste 46/50 | TPS: 321.800 | Latência média de confirmação: 96.238 ms
+Teste 46/50 | TPS: 297.846 | T_IoT: 297.846 leituras/s | Latência média de confirmação: 68.259 ms
 
-Teste 47/50 | TPS: 266.182 | Latência média de confirmação: 121.223 ms
+Teste 47/50 | TPS: 290.212 | T_IoT: 290.212 leituras/s | Latência média de confirmação: 70.813 ms
 
-Teste 48/50 | TPS: 329.244 | Latência média de confirmação: 94.441 ms
+Teste 48/50 | TPS: 328.216 | T_IoT: 328.216 leituras/s | Latência média de confirmação: 62.167 ms
 
-Teste 49/50 | TPS: 303.388 | Latência média de confirmação: 104.848 ms
+Teste 49/50 | TPS: 365.159 | T_IoT: 365.159 leituras/s | Latência média de confirmação: 55.841 ms
 
-Teste 50/50 | TPS: 302.976 | Latência média de confirmação: 94.602 ms
-
-
+Teste 50/50 | TPS: 322.657 | T_IoT: 322.657 leituras/s | Latência média de confirmação: 62.793 ms
 
 ======================================
 
-RESULTADOS FINAIS
+RESULTADOS FINAIS - LIGHTWEIGHT
 
 ======================================
 
-Número de repetições válidas: 50
+Repetições válidas: 50
 
+TPS médio: 306.603 transações/s  
+Desvio padrão amostral do TPS: 24.148 transações/s  
+IC 95% do TPS: [299.740, 313.466] transações/s
 
+T_IoT médio: 306.603 leituras IoT/s  
+1 transação Lightweight = 1 leitura IoT
 
-TPS médio: 334.140 transações/s
-
-Desvio padrão amostral do TPS: 75.777 transações/s
-
-IC 95% do TPS: \[312.604, 355.676] transações/s
-
-
-
-Latência média de confirmação: 94.093 ms
-
-Desvio padrão amostral da latência média: 13.010 ms
-
-IC 95% da latência: \[90.395, 97.790] ms
+Latência média de confirmação: 67.288 ms  
+Desvio padrão amostral da latência média: 5.182 ms  
+IC 95% da latência: [65.815, 68.760] ms
 
 #### Goroutines : 50 / Transações : 5000:
 
@@ -1134,8 +1079,6 @@ Teste 49/50 | TPS: 336.707 | Latência média de confirmação: 91.139 ms
 
 Teste 50/50 | TPS: 344.147 | Latência média de confirmação: 88.773 ms
 
-
-
 ======================================
 
 RESULTADOS FINAIS
@@ -1144,15 +1087,11 @@ RESULTADOS FINAIS
 
 Número de repetições válidas: 50
 
-
-
 TPS médio: 331.826 transações/s
 
 Desvio padrão amostral do TPS: 60.251 transações/s
 
 IC 95% do TPS: \[314.703, 348.949] transações/s
-
-
 
 Latência média de confirmação: 93.721 ms
 

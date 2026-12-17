@@ -1,235 +1,104 @@
 # Dados Experimentais
 
-Esta pasta contém os dados produzidos durante os experimentos das diferentes implementações avaliadas no projeto.
+Esta pasta contém os resultados produzidos pelas implementações avaliadas no projeto.
 
-O objetivo desta organização é preservar os resultados individuais das execuções e permitir que as estatísticas, tabelas e gráficos possam ser reproduzidos independentemente.
-
----
-
-# 1. Estrutura
-
-Uma organização recomendada é:
+Os dados são mantidos separadamente do código para facilitar a correspondência entre:
 
 ```text
-Data/
-├── Permissionada/
-├── Agregada/
-├── Lightweight/
-│   ├── V0/
-│   ├── V1/
-│   └── V2/
-│
-├── Falhas/
-└── README.md
-```
-
-Dependendo da origem dos arquivos, podem existir resultados em:
-
-```text
-.md
-.csv
-.txt
-.log
+implementação → versão → configuração → execução → resultado
 ```
 
 ---
 
-# 2. Permissionada
+## Organização
 
-A pasta:
+Os dois cenários experimentais de uma mesma implementação são mantidos no mesmo arquivo de resultados.
 
-```text
-Permissionada/
-```
+Os conjuntos de dados devem ser identificados de acordo com a implementação e, no caso da blockchain leve, com a versão correspondente.
 
-contém os resultados da blockchain permissionada baseada em Hyperledger Fabric.
-
-Cada transação corresponde a uma leitura IoT:
+Exemplos de identificação:
 
 ```text
-1 transação = 1 leitura IoT
+Permissionada
+Agregada
+Lightweight V0
+Lightweight V1
+Lightweight V2
 ```
 
-Os resultados podem incluir:
+---
+
+## Repetições
+
+Cada configuração final contém:
+
+```text
+50 repetições
+```
+
+A numeração `Teste 1/50` até `Teste 50/50` representa a ordem das repetições dentro daquela execução do benchmark.
+
+Os resultados preservados incluem, quando disponíveis:
 
 - TPS;
-- latência de confirmação;
-- tempo total;
-- quantidade de transações confirmadas;
-- goroutines;
-- número de transações;
-- número da repetição.
+- latência média de confirmação;
+- tempo de execução;
+- número de transações confirmadas;
+- throughput efetivo de leituras IoT;
+- média;
+- desvio-padrão amostral;
+- intervalo de confiança de 95%.
 
 ---
 
-# 3. Agregada
+## Cenários
 
-A pasta:
-
-```text
-Agregada/
-```
-
-contém os resultados do experimento com agregação no gateway.
-
-Nos experimentos:
+### Cenário 1 — Cultivo extensivo
 
 ```text
-10 leituras IoT
-        ↓
-1 transação blockchain
+1 goroutine   → 1.000
+5 goroutines  → 5.000
+10 goroutines → 10.000
 ```
 
-Assim, além do TPS blockchain, pode ser calculado o throughput efetivo de leituras IoT:
+### Cenário 2 — Pecuária inteligente
 
 ```text
-T_IoT = TPS × 10
+1 goroutine   → 100
+5 goroutines  → 500
+10 goroutines → 1.000
+20 goroutines → 2.000
+30 goroutines → 3.000
+50 goroutines → 5.000
 ```
 
-Os dados devem preservar o fator de agregação utilizado durante cada execução.
+Na solução agregada, deve-se distinguir o número de transações blockchain do número de leituras IoT representadas. Cada transação agregada representa 10 leituras.
 
 ---
 
-# 4. Lightweight
+## Métricas
 
-Os resultados da blockchain leve devem ser separados pela versão do código.
-
-```text
-Lightweight/
-├── V0/
-├── V1/
-└── V2/
-```
-
-Essa separação é necessária porque as três versões possuem comportamentos diferentes.
-
-Entre as mudanças estão:
-
-- existência ou não de blocos;
-- SHA-256;
-- replicação;
-- persistência;
-- quantidade de transações por bloco;
-- política de reset;
-- medição de latência;
-- forma de cálculo do TPS.
-
-Resultados de versões diferentes não devem ser combinados em um mesmo conjunto experimental sem identificação explícita.
-
----
-
-# 5. Repetições
-
-As configurações finais dos experimentos são executadas:
+### TPS
 
 ```text
-50 vezes
+TPS = transações confirmadas / tempo da execução
 ```
 
-Sempre que possível, os dados individuais das 50 repetições devem ser preservados.
+Nas versões experimentais mais recentes, uma repetição com falhas não deve ser incorporada às estatísticas finais.
 
-Um conjunto de resultados deve permitir recuperar, para cada repetição:
+### Latência de confirmação
 
-```text
-repetition
-transactions
-goroutines
-confirmed
-failed
-tps
-mean_latency_ms
-elapsed_seconds
-```
+A latência de confirmação representa o intervalo observado pelo cliente entre a submissão da requisição e a confirmação definida pela implementação.
 
-Nem todas as versões antigas produzem automaticamente todos esses campos.
-
-Nesse caso, deve-se preservar a saída original disponível, sem tentar preencher posteriormente informações que não foram registradas.
-
----
-
-# 6. Dados brutos
-
-Arquivos contendo a saída direta do benchmark devem ser tratados como **dados brutos**.
-
-Exemplos:
-
-```text
-Teste 1/50 | TPS: ... | Latência média de confirmação: ...
-Teste 2/50 | TPS: ... | Latência média de confirmação: ...
-...
-Teste 50/50 | TPS: ... | Latência média de confirmação: ...
-```
-
-Esses arquivos não devem ser sobrescritos após a execução.
-
-Caso seja necessário corrigir formatação, gerar tabelas ou converter os resultados, deve-se criar um novo arquivo derivado.
-
----
-
-# 7. Dados processados
-
-Resultados calculados a partir dos dados brutos podem ser armazenados separadamente.
-
-Exemplos:
-
-```text
-processed/
-summary/
-tables/
-```
-
-Dados processados podem incluir:
-
-- média de TPS;
-- desvio-padrão;
-- IC95%;
-- média da latência;
-- tabelas comparativas;
-- dados preparados para gráficos.
-
-É recomendável manter clara a relação entre o arquivo processado e o arquivo bruto que o originou.
-
----
-
-# 8. Métricas
-
-## TPS
-
-TPS representa:
-
-```text
-transações confirmadas
-----------------------
-tempo da execução
-```
-
-Nas versões mais recentes dos benchmarks, apenas transações efetivamente confirmadas são consideradas no numerador.
-
----
-
-## Latência de confirmação
-
-Corresponde ao intervalo entre o envio da transação e a resposta considerada confirmação pela implementação.
-
-Essa métrica deve ser denominada:
+A expressão utilizada na documentação é:
 
 ```text
 latência de confirmação
 ```
 
-quando esse for efetivamente o intervalo medido.
+### Throughput efetivo IoT
 
----
-
-## Throughput IoT
-
-Nas soluções sem agregação:
-
-```text
-T_IoT = TPS
-```
-
-Na solução agregada:
+Para a configuração agregada:
 
 ```text
 T_IoT = TPS × 10
@@ -237,213 +106,46 @@ T_IoT = TPS × 10
 
 ---
 
-# 9. Estatísticas
+## Dados brutos preservados e limitações
 
-Os experimentos finais utilizam:
+Os arquivos Markdown preservam os resultados individuais das repetições que permaneceram disponíveis após os experimentos.
 
-```text
-n = 50 repetições
-```
+Entretanto:
 
-São calculados:
+- os CSVs originais gerados pela V2 da blockchain leve não foram preservados;
+- os logs brutos completos de terminal dos experimentos Fabric não foram preservados;
+- o registro bruto de uma execução Fabric descartada por falta de espaço em disco também não foi preservado.
 
-- média;
-- desvio-padrão amostral;
-- intervalo de confiança bilateral de 95%.
+Esses arquivos não devem ser recriados posteriormente e apresentados como originais.
 
-Para 50 amostras:
-
-```text
-graus de liberdade = 49
-```
-
-e é utilizado o valor crítico correspondente da distribuição t de Student.
-
-Os scripts ou programas responsáveis por esses cálculos devem ser preservados na pasta:
-
-```text
-../Scripts/
-```
+Caso uma configuração seja repetida, os novos resultados devem ser identificados explicitamente como uma nova execução.
 
 ---
 
-# 10. Cenários
+## Observação sobre a V2 com 30 goroutines
 
-Os resultados são divididos em dois cenários experimentais.
+O conjunto de resultados da V2 no Cenário 2 com 30 goroutines está sob verificação devido a uma inconsistência identificada entre TPS, latência média e o limite de concorrência do benchmark.
 
-Os dados dos **Cenários 1 e 2 são armazenados no mesmo arquivo de resultados de cada implementação**, identificados por seções internas.
+Como o CSV original dessa execução não foi preservado, a origem da inconsistência não pode ser determinada retrospectivamente apenas a partir dos registros atuais.
 
-## Cenário 1 — Cultivo extensivo
-
-Configurações incluem cargas menores e intermediárias, como:
-
-```text id="kq3mda"
-1 goroutine
-5 goroutines
-10 goroutines
-```
-
-## Cenário 2 — Pecuária inteligente
-
-Inclui níveis adicionais de concorrência, podendo utilizar:
-
-```text id="ddrjwa"
-1 goroutine
-5 goroutines
-10 goroutines
-20 goroutines
-30 goroutines
-50 goroutines
-```
-
-Os valores exatos utilizados em cada configuração são registrados dentro do arquivo de resultados correspondente.
+Uma eventual repetição dessa configuração deve preservar o CSV bruto e ser identificada como nova execução, sem substituir silenciosamente os dados anteriores.
 
 ---
 
-# 11. Nomenclatura recomendada
+## Preservação
 
-Cada arquivo reúne os resultados dos dois cenários experimentais da respectiva implementação.
+Os arquivos de dados utilizados na análise devem permanecer imutáveis.
 
-Os nomes utilizados são:
+Quando for necessário corrigir formatação, recalcular estatísticas ou repetir uma configuração:
 
-```text id="1pcc89"
-permissionada.md
-agregada.md
+1. preserve o arquivo anterior;
+2. gere um novo arquivo;
+3. identifique a origem e a versão do código utilizada;
+4. não apresente dados reconstruídos como dados brutos originais.
 
-lightweight_v0.md
-lightweight_v1.md
-lightweight_v2.md
-```
-
-Dentro de cada arquivo, os resultados são separados por seções correspondentes ao **Cenário 1** e ao **Cenário 2**.
-
----
-
-# 12. Falhas experimentais
-
-A pasta:
+A rastreabilidade do código e dos comandos está documentada em:
 
 ```text
-Falhas/
+../Implementacoes/Fabric/Experimentos.md
+../Implementacoes/Lightweight/Experimentos.md
 ```
-
-deve preservar registros de execuções que não foram consideradas válidas, sempre que esses registros estiverem disponíveis.
-
-Podem ser armazenados:
-
-```text
-.log
-.txt
-.md
-```
-
-Exemplos de falhas:
-
-- timeout;
-- node indisponível;
-- erro de comunicação;
-- container encerrado;
-- falha do orderer;
-- número de confirmações inferior ao esperado;
-- interrupção manual da execução.
-
-Um exemplo de organização:
-
-```text
-Falhas/
-├── fabric_orderer_failure.log
-└── README.md
-```
-
----
-
-# 13. Execuções inválidas
-
-Uma execução que apresentou falha não deve ser silenciosamente removida do histórico caso o registro esteja disponível.
-
-Entretanto, seus valores não devem ser misturados às 50 repetições válidas utilizadas no cálculo final.
-
-O procedimento recomendado é:
-
-```text
-execução inválida
-        ↓
-preserva log
-        ↓
-identifica motivo
-        ↓
-repete configuração
-        ↓
-utiliza apenas 50 execuções válidas nas estatísticas finais
-```
-
----
-
-# 14. Preservação dos dados
-
-Os dados brutos utilizados no trabalho devem permanecer imutáveis.
-
-Evite:
-
-```text
-editar valores manualmente;
-substituir resultados antigos;
-apagar execuções problemáticas sem registro;
-misturar resultados de versões diferentes.
-```
-
-Caso seja necessário gerar uma versão corrigida ou processada:
-
-```text
-arquivo original
-      ↓
-permanece preservado
-
-novo arquivo
-      ↓
-recebe os ajustes necessários
-```
-
----
-
-# 15. Relação com as implementações
-
-Cada conjunto de dados deve ser associado à versão de código que o produziu.
-
-A correspondência esperada é:
-
-```text
-Data/Permissionada/
-    ↔ Implementacoes/Fabric/
-
-Data/Agregada/
-    ↔ Implementacoes/Fabric/
-
-Data/Lightweight/V0/
-    ↔ Implementacoes/Lightweight/V0/
-
-Data/Lightweight/V1/
-    ↔ Implementacoes/Lightweight/V1/
-
-Data/Lightweight/V2/
-    ↔ Implementacoes/Lightweight/V2/
-```
-
-Isso evita que resultados produzidos por uma implementação sejam associados incorretamente a outra.
-
----
-
-# 16. Reprodução
-
-Para reproduzir um resultado específico:
-
-1. identifique o arquivo de dados;
-2. verifique a implementação correspondente;
-3. utilize a versão exata do código;
-4. utilize o mesmo número de transações;
-5. utilize o mesmo número de goroutines;
-6. utilize o mesmo número de repetições;
-7. utilize os mesmos parâmetros de rede;
-8. execute os scripts estatísticos correspondentes.
-
-Os resultados absolutos podem variar de acordo com o hardware e o ambiente de execução, mas a estrutura dos testes deve permanecer reproduzível.

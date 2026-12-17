@@ -1,368 +1,283 @@
-# Experimentos com Hyperledger Fabric
+# Implementações Hyperledger Fabric
 
-Esta pasta contém os arquivos desenvolvidos para os experimentos realizados utilizando o **Hyperledger Fabric**.
+Esta pasta contém as implementações utilizadas nos experimentos baseados em Hyperledger Fabric.
 
-São avaliadas duas arquiteturas:
+São avaliadas duas estratégias sobre a mesma infraestrutura:
 
-1. **Blockchain Permissionada**;
-2. **Blockchain Permissionada com agregação de dados no gateway**.
+1. **Blockchain Permissionada** — cada leitura IoT é enviada individualmente como uma transação;
+2. **Blockchain Permissionada com agregação** — o gateway agrega 10 leituras IoT antes do envio.
 
-O repositório oficial `fabric-samples` do Hyperledger Fabric é utilizado como infraestrutura de referência. Os arquivos originais do Hyperledger Fabric não são reproduzidos neste projeto.
-
----
-
-# 1. Requisitos
-
-Antes de iniciar, instale:
-
-- Ubuntu ou WSL2;
-- Docker Desktop;
-- Docker Compose;
-- Git;
-- Go;
-- ferramentas do Hyperledger Fabric.
-
-Recomenda-se utilizar as versões especificadas no trabalho experimental para facilitar a reprodução dos resultados.
-
-O Docker Desktop deve estar configurado para funcionar com o WSL2.
-
-Verifique o Docker:
-
-```bash
-docker --version
-docker compose version
-```
-
-Verifique o Go:
-
-```bash
-go version
-```
+As versões históricas e experimentais são preservadas separadamente em `V0/` e `V1/`.
 
 ---
 
-# 2. Obtenção do Fabric Samples
-
-O `fabric-samples` deve ser obtido a partir do projeto oficial do Hyperledger Fabric.
-
-Após a instalação, a estrutura deverá conter a pasta:
+## Estrutura
 
 ```text
-fabric-samples/
-```
-
-Dentro dela está a rede de testes utilizada nos experimentos:
-
-```text
-fabric-samples/
-└── test-network/
+Fabric/
+├── README.md
+├── Experimentos.md
+├── V0/
+│   ├── codigo_IoT_permissionada.go
+│   ├── codigo_IoT_gateway.go
+│   ├── PermissionedChainCode.go
+│   └── GatewayChainCode.go
+│
+└── V1/
+    ├── codigo_IoT_permissionada.go
+    ├── codigo_IoT_gateway.go
+    ├── PermissionedChainCode.go
+    ├── GatewayChainCode.go
+    └── config/
 ```
 
 ---
 
-# 3. Inicialização da rede
+## Versões
 
-Entre em:
+### V0 — versão histórica
 
-```bash
-cd fabric-samples/test-network
+A V0 preserva os arquivos anteriormente publicados.
+
+Nos benchmarks V0:
+
+- o comando `peer chaincode invoke` não utiliza `--waitForEvent`;
+- não há timeout de commit de 60 s;
+- não há medição individual da latência de confirmação;
+- o TPS é calculado a partir do número solicitado de transações;
+- erros de execução são exibidos, mas a repetição não é invalidada de forma equivalente à V1.
+
+Essa versão é mantida para rastreabilidade histórica.
+
+### V1 — versão utilizada nos novos experimentos
+
+A V1 contém os programas utilizados nos novos experimentos.
+
+Os benchmarks V1:
+
+- executam `peer chaincode invoke`;
+- utilizam `--waitForEvent`;
+- utilizam `--waitForEventTimeout 60s`;
+- iniciam o cronômetro imediatamente antes da execução individual da transação;
+- registram a latência após o retorno do evento de commit;
+- contam `successfulTransactions` e `failedTransactions`;
+- calculam TPS com base apenas nas transações confirmadas;
+- interrompem a execução quando uma repetição apresenta falha.
+
+Os chaincodes de V0 e V1 foram verificados como idênticos. Eles permanecem separados por versão para manter a correspondência com o código experimental.
+
+---
+
+## Ambiente utilizado nos novos experimentos
+
+```text
+Go:                    1.23.12
+Docker Engine:         28.5.2
+Docker Desktop:        4.51.0
+Docker Compose:        v2.40.3-desktop.1
+Hyperledger peer:      2.5.14
+Fabric CA:             1.5.17
 ```
 
-Caso exista uma rede anterior em execução, encerre-a:
+Imagens principais:
+
+```text
+hyperledger/fabric-peer      2.5.14
+hyperledger/fabric-orderer   2.5.14
+hyperledger/fabric-ccenv     2.5.14
+hyperledger/fabric-baseos    2.5.14
+hyperledger/fabric-ca        1.5.17
+```
+
+Checkout de `fabric-samples`:
+
+```text
+commit: 385a35b744f3647a423ae41dc6896ccd5b54086f
+git describe: v2.4.0-192-g385a35b
+```
+
+O checkout de `fabric-samples` e a versão dos binários/imagens são registrados separadamente porque representam componentes diferentes do ambiente.
+
+---
+
+## Rede
+
+A rede experimental utiliza o `test-network` do `fabric-samples`, com:
+
+- duas organizações;
+- um peer por organização;
+- um orderer;
+- canal `mychannel`;
+- TLS;
+- ordenação `etcdraft`/Raft.
+
+O chaincode é invocado pelo nome:
+
+```text
+basic
+```
+
+---
+
+## Formação de blocos
+
+A configuração utilizada nos novos experimentos é preservada em:
+
+```text
+V1/config/
+```
+
+Os valores experimentais são:
+
+```text
+BatchTimeout      = 2 s
+MaxMessageCount   = 10
+AbsoluteMaxBytes  = 99 MB
+PreferredMaxBytes = 512 KB
+```
+
+Para reprodução, os arquivos de `V1/config/` devem ser considerados a referência da configuração utilizada.
+
+---
+
+## Inicialização da rede
+
+A partir de `fabric-samples/test-network`:
 
 ```bash
 ./network.sh down
-```
-
-Inicialize a rede:
-
-```bash
 ./network.sh up
-```
-
-Crie o canal utilizado pelos experimentos:
-
-```bash
 ./network.sh createChannel
 ```
 
-O canal utilizado nos experimentos é:
+O canal utilizado é:
 
 ```text
 mychannel
 ```
 
----
+O deploy deve utilizar o chaincode correspondente à estratégia testada e o nome `basic`.
 
-# 4. Blockchain Permissionada
-
-A primeira arquitetura utiliza o Hyperledger Fabric sem agregação prévia dos dados.
-
-Cada leitura IoT é enviada individualmente como uma transação.
-
-## 4.1 Chaincode
-
-O chaincode utilizado no experimento está localizado em:
-
-```text
-chaincode/
-└── iotcc/
-```
-
-O chaincode é desenvolvido em Go.
-
-Para realizar o deploy:
+Exemplo genérico:
 
 ```bash
 ./network.sh deployCC \
-  -ccn iotcc \
+  -ccn basic \
   -ccp <caminho-do-chaincode> \
   -ccl go
 ```
 
-O caminho deve ser ajustado conforme a localização do código no ambiente utilizado.
-
 ---
-
-# 5. Blockchain Permissionada com agregação
-
-A segunda arquitetura utiliza a mesma rede Hyperledger Fabric, mas adiciona uma etapa de agregação realizada no gateway.
-
-Cada transação blockchain representa:
-
-```text
-10 leituras IoT
-```
-
-O gateway calcula informações agregadas antes de enviar a transação, incluindo:
-
-- média;
-- valor mínimo;
-- valor máximo;
-- quantidade de amostras.
-
-O benchmark utilizado para essa arquitetura está disponível nos arquivos do projeto.
-
----
-
-# 6. Configuração da organização
-
-Para executar comandos como usuário da Organização 1, configure as variáveis de ambiente da rede.
-
-Caso os aliases utilizados no ambiente experimental estejam configurados, pode-se utilizar:
-
-```bash
-setOrg1
-```
-
-Para consultar os dados:
-
-```bash
-queryCC GetAllAssets
-```
-
-Os comandos podem variar conforme a configuração do ambiente e dos scripts auxiliares.
-
----
-
-# 7. Execução do benchmark
-
-Os benchmarks são executados a partir dos programas Go disponibilizados no projeto.
 
 ## Blockchain permissionada
+
+Benchmark V1:
+
+```text
+V1/codigo_IoT_permissionada.go
+```
+
+Uso:
 
 ```bash
 go run codigo_IoT_permissionada.go \
   [transações] \
   [goroutines] \
   [últimoID] \
-  [quantidade testes]
+  [quantidade_testes]
 ```
 
-Exemplo:
+Nos experimentos finais:
 
-```bash
-go run codigo_IoT_permissionada.go 1000 10 0 50
+```text
+quantidade_testes = 50
 ```
-
-Os parâmetros representam:
-
-| Parâmetro           | Descrição                                            |
-| ------------------- | ---------------------------------------------------- |
-| `transações`        | Número de transações executadas em cada teste        |
-| `goroutines`        | Número de execuções concorrentes                     |
-| `últimoID`          | Identificador inicial/final utilizado pelo benchmark |
-| `quantidade testes` | Número de repetições                                 |
 
 ---
 
-# 8. Benchmark com agregação
+## Blockchain permissionada com agregação
 
-Para a solução com gateway, utilize:
+Benchmark V1:
+
+```text
+V1/codigo_IoT_gateway.go
+```
+
+Uso:
 
 ```bash
-go run gateway_agregado.go \
-  [transações] \
+go run codigo_IoT_gateway.go \
+  [transações_blockchain] \
   [goroutines] \
   [últimoID] \
-  [quantidade testes] \
-  [leituras por agregação]
+  [quantidade_testes] \
+  [leituras_por_agregação]
 ```
 
-Exemplo:
-
-```bash
-go run gateway_agregado.go 1000 10 0 50 10
-```
-
-O último parâmetro define quantas leituras IoT são agrupadas em cada transação blockchain.
-
-No experimento:
+Nos experimentos:
 
 ```text
-leituras por agregação = 10
+leituras_por_agregação = 10
+```
+
+O throughput efetivo é:
+
+```text
+T_IoT = TPS × 10
 ```
 
 ---
 
-# 9. Configurações de carga
+## Repetições e limpeza
 
-## Cenário 1 — Cultivo extensivo
+Cada comando de configuração executa 50 repetições automaticamente.
 
-Foram avaliadas:
+Não há recriação completa da rede entre cada uma das 50 repetições.
 
-```text
-1 goroutine
-5 goroutines
-10 goroutines
-```
+Ao terminar uma configuração completa, era realizado um reset/limpeza antes da configuração seguinte.
 
-## Cenário 2 — Pecuária
-
-Foram avaliadas:
+É importante distinguir:
 
 ```text
-1 goroutine
-5 goroutines
-10 goroutines
-20 goroutines
-30 goroutines
-50 goroutines
+DeleteAllAssets
 ```
 
-Cada configuração é executada 50 vezes.
+remove os ativos atuais do World State, mas não apaga o histórico de blocos.
 
----
-
-# 10. Consulta dos dados
-
-Para consultar os ativos registrados:
-
-```bash
-queryCC GetAllAssets
-```
-
-Também é possível consultar o ledger diretamente utilizando as ferramentas do Fabric.
-
-Por exemplo:
-
-```bash
-peer channel fetch newest mychannel.block -c mychannel
-```
-
-O bloco pode posteriormente ser convertido para JSON:
-
-```bash
-configtxlator proto_decode \
-  --input mychannel.block \
-  --type common.Block \
-  --output mychannel.json
-```
-
-E visualizado com:
-
-```bash
-cat mychannel.json | jq .
-```
-
----
-
-# 11. Limpeza dos dados
-
-O chaincode utilizado no experimento possui uma função para remover os ativos atualmente registrados no World State:
-
-```bash
-invokeCC DeleteAllAssets
-```
-
-É importante destacar que essa operação **não apaga o histórico de blocos da blockchain**.
-
-Para recriar completamente a rede de testes local, utilize:
+Já:
 
 ```bash
 ./network.sh down
-```
-
-e depois inicialize novamente:
-
-```bash
 ./network.sh up
 ./network.sh createChannel
 ```
 
----
+recria a rede local.
 
-# 12. Encerramento
-
-Ao finalizar os experimentos:
-
-```bash
-./network.sh down
-```
-
-Caso seja necessário encerrar também os ambientes WSL relacionados ao Docker:
-
-```bash
-wsl -t Ubuntu
-wsl -t docker-desktop
-```
-
-ou:
-
-```bash
-wsl --shutdown
-```
+Como os logs históricos completos dos comandos de reset não foram preservados, a documentação registra com segurança o momento do reset entre configurações, mas não atribui retroativamente um comando específico que não possa ser comprovado.
 
 ---
 
-# 13. Arquivos desenvolvidos neste trabalho
+## Falhas
 
-Os arquivos específicos deste experimento incluem:
+Nenhuma execução com falha foi incorporada aos resultados finais.
+
+Houve uma execução Fabric interrompida por falta de espaço em disco no ambiente Docker. Essa execução foi descartada e repetida.
+
+O log bruto dessa execução não foi preservado.
+
+---
+
+## Dados e rastreabilidade
+
+Os dados correspondentes estão em:
 
 ```text
-chaincode/
-    └── iotcc/
-
-benchmark/
-    ├── codigo_IoT_permissionada.go
-    └── gateway_agregado.go
+../../Data/
 ```
 
-Os demais componentes do Hyperledger Fabric utilizados na execução são obtidos a partir do projeto oficial `fabric-samples`.
+A relação entre código, versão, configuração e comandos está documentada em:
 
----
-
-# 14. Observações sobre reprodução
-
-Os resultados experimentais dependem das características do computador utilizado, incluindo:
-
-- CPU;
-- memória;
-- armazenamento;
-- configuração do Docker;
-- número de contêineres em execução;
-- processos concorrentes no sistema.
-
-Portanto, diferenças nos valores absolutos de TPS e latência podem ocorrer em diferentes ambientes.
-
-Para comparação com os resultados apresentados no trabalho, recomenda-se utilizar as mesmas configurações de hardware, software e carga sempre que possível.
+```text
+Experimentos.md
+```
